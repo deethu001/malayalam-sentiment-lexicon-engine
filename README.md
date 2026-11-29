@@ -82,11 +82,10 @@ flowchart TD
     L --> M
 ```
 
-**Note:** The diagram represents the overall project workflow and implemented modules. The current `run_pipeline.py` command executes the ingestion stage only. The analysis and visualization modules are implemented separately and are not yet invoked by that CLI script.
-
 ## Project Structure
 
 ```text
+
 malayalam-sentiment-lexicon-engine/
 │
 ├── data/
@@ -107,10 +106,13 @@ malayalam-sentiment-lexicon-engine/
 │   ├── analyzer.py
 │   └── visualizer.py
 │
+├── notebooks/
+│   └── malayalam_sentiment_analysis.ipynb
+│
 ├── run_pipeline.py
 ├── requirements.txt
-├── .gitignore
-└── README.md
+└── .gitignore
+
 ```
 
 Generated files may not appear in a fresh clone until the corresponding commands have been run. Some generated data and figures are also excluded from Git through `.gitignore`.
@@ -373,11 +375,7 @@ The intended collaboration practices include:
 - Addressing review comments before merging.
 - Resolving merge conflicts and keeping the final `main` branch synchronized.
 
-For the final submission, add a detailed contributor log with actual commit links, pull-request numbers, reviewers, and merge status.
-
-## Current Status and Future Work
-
-### Implemented in the shared project files
+## Implemented in the shared project files
 
 - Malayalam Unicode and text validation.
 - Label and domain validation.
@@ -392,21 +390,10 @@ For the final submission, add a detailed contributor log with actual commit link
 - Correlation heatmap.
 - Interactive Plotly dashboard function.
 
-### Remaining integration and documentation work
-
-- Connect the analysis and visualization stages to `run_pipeline.py` so one command runs the complete workflow.
-- Verify the complete end-to-end execution on the current 1,000-row dataset.
-- Generate and verify all final figures and the interactive dashboard from the actual dataset.
-- Add the development notebook if required for the submission.
-- Prepare the project report and document final findings.
-- Complete the contributor commit and pull-request log with actual GitHub links.
-
 ## References
 
 1. AI4Bharat, [IndicSentiment Dataset](https://huggingface.co/datasets/ai4bharat/IndicSentiment).
 2. **Project 06: Malayalam Product Review Sentiment Lexicon Curation & Polarity Classifier** — course project specification.
-3. **Hands-on Lab: Three Students, One Repo** — team Git workflow and implementation guide.
-
 ---
 
-*This README describes the files and implementation present in the shared project archive at the time it was prepared. Update the results, generated-output list, and collaboration log after verifying the final integrated version.*
+
