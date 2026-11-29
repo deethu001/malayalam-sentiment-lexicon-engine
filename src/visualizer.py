@@ -110,7 +110,7 @@ def plot_violin_and_confusion(sentiment_df,output_path):
         dpi = 300,
         bbox_inches='tight')
 
-    plt.close(plt.figure)
+    plt.close(figure)
 
 def plot_correlation_heatmap(sentiment_df, output_path):
     numerical_features = sentiment_df.select_dtypes(
