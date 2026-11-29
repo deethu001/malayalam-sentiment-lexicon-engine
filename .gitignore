@@ -4,3 +4,15 @@ __pycache__/
 #local testing files
 test_analysis.py
 data/TestingData/
+
+__pycache__/
+*.pyc
+venv/
+.env
+.ipynb_checkpoints/
+data/processed/
+temp_download.py
+temp_convert.py
+ml.json
+reports/figures/*.png
+reports/interactive_dashboard.html
