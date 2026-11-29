@@ -1,14 +1,14 @@
-import re
-import csv
-import io
-import os
-import logging
-import unicodedata
-from collections import Counter 
+import re     #regular expression used for searching malayalam unicode characters / search for patterns 
+import csv    #comma-seperated-values for reading and writing 
+import io     #provide input/output operation
+import os      # to interact with the operating system , to find parent directories, to Create directories
+import logging     #used to record information about the execution of your program
+import unicodedata      #library provides functions for working with Unicode characters
+from collections import Counter #it how many times each item appear
 
 Malayalam_regex = re.compile(r'[\u0D00-\u0D7F]+') # malayalam unicode block validation
 Required_cols = ("review_text", "domain",'label')
-valid_labels = {'positive', 'negative', 'neutral'}
+valid_labels = {'positive', 'negative', 'neutral'}   #it stores all permitted sentiment labels,Sets are useful for membership checking.
 
 MIN_RATIO = 0.3  # minimum malayalam ratio threshold
 BAD_CHAR = '\ufffd'  # replacement character for invalid UTF-8 bytes
@@ -91,7 +91,7 @@ def ingest_data(raw_filepath, output_filepath, log_filepath, min_ratio=MIN_RATIO
     print(f"Starting ingestion from {raw_filepath}...")
     logger.info(f"Audit started for raw file: {raw_filepath}")
 
-
+#inner try-except handles file-opening errors specifically, the outer try-finally is responsible for cleaning up the logging handler at the end.
     try:
         try:
             with open(raw_filepath, 'rb') as infile:
@@ -108,7 +108,8 @@ def ingest_data(raw_filepath, output_filepath, log_filepath, min_ratio=MIN_RATIO
             raise IngestionError(f"Input file  is empty ")
 
 
-        reader = csv.DictReader(io.StringIO(content,newline=''))
+        reader = csv.DictReader(io.StringIO(content,newline=''))        #Converts the decoded string into a file-like object.
+
         missing = [c for c in Required_cols if c not in (reader.fieldnames or [])]
 
         if missing:
