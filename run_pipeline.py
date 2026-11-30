@@ -1,5 +1,5 @@
-import argparse
-import sys
+import argparse   #used to accept inputs from the command line
+import sys   #it is used at the end to control the program's exit status
 from pathlib import Path
 
 from src.ingestion import ingest_data,IngestionError
@@ -83,7 +83,7 @@ def main()-> int:
     print("\n [3/4] Generating Visualizations")
 
     try:
-        plot_top_tokens(engine.lexicon, str(figures_dir/"primary_envelope.png"))
+        plot_top_tokens(engine.lexicon,str(figures_dir / "top_positive_negative_tokens.png"))
         plot_violin_and_confusion(engine.df,str(figures_dir/"distribution_regimes.png"))
         plot_correlation_heatmap(engine.df, str(figures_dir/"correlation_heatmap.png"))
 
