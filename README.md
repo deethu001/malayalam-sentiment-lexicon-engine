@@ -257,12 +257,13 @@ The lexicon uses token document frequency: a token is counted at most once per r
 
 The positive-versus-negative log-odds score is calculated using Laplace smoothing:
 
-\[
-\text{log-odds}(t) =
-\log\left(\frac{P_t+\alpha}{P+\alpha V}\right)
--
-\log\left(\frac{N_t+\alpha}{N+\alpha V}\right)
-\]
+$$
+\begin{aligned}
+\text{log-odds}(t) ={}&
+\log\left(\frac{P_t+\alpha}{P+\alpha V}\right)\\
+&-\log\left(\frac{N_t+\alpha}{N+\alpha V}\right)
+\end{aligned}
+$$
 
 Where:
 
